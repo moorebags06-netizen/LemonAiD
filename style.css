@@ -1,0 +1,124 @@
+/* ==========================================================================
+   1. Reset & Core Variables
+   ========================================================================== */
+:root {
+    --bg-color: #f7f7f9;
+    --card-bg: #ffffff;
+    --text-main: #323232;       /* Sleek dark grey */
+    --text-muted: #666666;
+    --accent-yellow: #deff9a;  /* Vibrant lemon-lime yellow */
+    --black: #111111;
+    --border-radius: 20px;     /* Rounded container feel */
+    --btn-radius: 30px;        /* Soft pill-shaped buttons */
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   2. Layout Container (The "Mobile" Canvas)
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 430px; /* Standard mobile screen width */
+    background: var(--card-bg);
+    padding: 40px 24px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    text-align: center;
+}
+
+/* ==========================================================================
+   3. Profile & Typography
+   ========================================================================== */
+.profile-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.profile-pic-placeholder {
+    width: 90px;
+    height: 90px;
+    background-color: var(--accent-yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--black);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(222, 255, 154, 0.4);
+}
+
+h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   4. Custom Link Buttons
+   ========================================================================== */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.link-btn {
+    display: block;
+    background-color: var(--black);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 24px;
+    border-radius: var(--btn-radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+/* Smooth Hover & Interactive Animations */
+@media (hover: hover) {
+    .link-btn:hover {
+        background-color: transparent;
+        color: var(--black);
+        border-color: var(--black);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* Active press state for mobile responsiveness */
+.link-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
